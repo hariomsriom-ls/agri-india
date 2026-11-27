@@ -3,6 +3,30 @@ import { Message } from "../models/message.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
+export const getConversationMessages = asyncHandler(async (req, res) => {
+  const userId = req.user?._id;
+  const conversationId = req.params?.conversationId;
+
+  if (!userId) throw new ApiError(401, "Unauthorized request");
+  if (!conversationId) throw new ApiError(400, "Conversation ID is required");
+
+  const conversation = await Conversation.findOne({
+    _id: conversationId,
+    participants: userId,
+  }).select("_id");
+
+  if (!conversation) {
+    throw new ApiError(404, "Conversation not found or user is not a participant");
+  }
+
+  const messages = await Message.find({ conversation: conversation._id })
+    .sort({ createdAt: 1, _id: 1 });
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, { MessageData: messages }, "Messages fetched successfully"));
+});
+
 export const sendMessage = asyncHandler(async (req, res) => {
   const senderId = req.user?._id;
   const { conversationId, text } = req.body;

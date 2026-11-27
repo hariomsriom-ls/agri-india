@@ -16,6 +16,8 @@ import { profileUpdateUser } from "../../services/updateProfile.js";
 import { getLandRecords, deleteLandDetails, addLandDetails } from "../../controllers/record.controller,js/landRecord.controller.js";
 import { getLandownerDocuments, uploadDocument } from "../../controllers/documents.controller.js";
 import { getNotifications } from "../../controllers/notifiications.controller.js";
+import { startConversation, leaveGroup, blockConversation, getCommunications } from "../../controllers/conversation.controller.js";
+import { getConversationMessages } from "../../controllers/message.controller.js";
 const router = Router()
 
 router.route("/registerlandowner").post(registerLandOwner)
@@ -52,5 +54,12 @@ router.route("/upload-document").post(verifyJwt(landowner), uploadDocumentFile, 
 router.route("/get-notifications").get(verifyJwt(landowner), getNotifications)
 router.route("/delete-land-details/:landRecordId").delete(verifyJwt(landowner), deleteLandDetails)
 router.route("/add-land-details").post(verifyJwt(landowner), uploadLandDocumentFile, addLandDetails)
+
+
+router.route("/get-communications/:conversationId/messages").get(verifyJwt(landowner), getConversationMessages)
+router.route("/get-communications").get(verifyJwt(landowner), getCommunications)
+router.route("/start-conversation").post(verifyJwt(landowner), startConversation)
+router.route("/leave-group").post(verifyJwt(landowner), leaveGroup)
+router.route("/block-conversation").post(verifyJwt(landowner), blockConversation)
 
 export default router

@@ -1,6 +1,39 @@
 import { Conversation } from "../models/conversation.js";
+import "../models/message.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+
+export const getCommunications = asyncHandler(async (req, res) => {
+  const userId = req.user?._id;
+  if (!userId) throw new ApiError(401, "Unauthorized request");
+
+  const communications = await Conversation.find({ participants: userId })
+    .populate("lastMessage")
+    .sort({ updatedAt: -1, _id: 1 });
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, { CommunicationData: communications }, "Communications fetched successfully"));
+});
+
+export const createGroup = async (userId, participantList = [], groupDetails = {}) => {
+  if (!userId) throw new ApiError(400, "User ID is required");
+  if (!Array.isArray(participantList)) {
+    throw new ApiError(400, "Participant list must be an array");
+  }
+
+  const participantIds = [
+    ...new Set([userId.toString(), ...participantList.map((participantId) => participantId.toString())]),
+  ];
+
+  return Conversation.create({
+    type: "group",
+    participants: participantIds,
+    admins: [userId],
+    groupName: groupDetails.groupName,
+    groupImage: groupDetails.groupImage,
+  });
+};
 
 export const startConversation = asyncHandler(async (req, res) => {
   const creatorId = req.user?._id;
@@ -8,7 +41,7 @@ export const startConversation = asyncHandler(async (req, res) => {
 
   if (!creatorId) throw new ApiError(401, "Unauthorized request");
   if (!role) throw new ApiError(400, "User role is required");
-  if (role !== "worker" && role !== "authority") {
+  if (role !== "worker" && role !== "authority" && role !== "landowner") {
     throw new ApiError(400, "Invalid user role");
   }
 
@@ -42,14 +75,7 @@ export const startConversation = asyncHandler(async (req, res) => {
   }
 
   if (type === "group") {
-    const participantIds = [...new Set([creatorId.toString(), ...groupMembers.map((memberId) => memberId.toString())])];
-    const newConversation = await Conversation.create({
-      type: "group",
-      participants: participantIds,
-      admins: [creatorId],
-      groupName,
-      groupImage,
-    });
+    const newConversation = await createGroup(creatorId, groupMembers, { groupName, groupImage });
 
     return res
       .status(201)

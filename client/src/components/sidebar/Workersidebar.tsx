@@ -64,6 +64,13 @@ export function WorkersideBar() {
                     active={active}
                     setActive={setActive}
                     href="/Worker/WorkerChat"/>
+
+                    <SideMenuItem
+                    icon={<MdOutlineMessage/>}
+                    item ="Communications"
+                    active={active}
+                    setActive={setActive}
+                    href="/Worker/workerCommunications"/>
                 
                 <SideMenuItem
                 icon={<MdReviews />}

@@ -7,6 +7,8 @@ import { getPaymentDetails } from "../../controllers/payment.controller.js";
 import { deleteReview, getReviews, postReviews } from "../../controllers/reviews.controllers.js";
 import { getComplaints, postComplaints } from "../../controllers/complaint.controllers.js";
 import { getProjects } from "../../controllers/project.controllers.js";
+import { startConversation, leaveGroup, blockConversation, getCommunications } from "../../controllers/conversation.controller.js";
+import { getConversationMessages } from "../../controllers/message.controller.js";
 import {uploaduserProfileImage} from "../../services/uploadProfileImage.js"
 import { upload, profileImageUpload, uploadDocumentFile } from "../../middlewares/multer.middleware.js";
 import { getWorkerDocuments, uploadDocument } from "../../controllers/documents.controller.js";
@@ -28,5 +30,12 @@ router.route("/get-complaints").get( verifyJwt(worker), getComplaints)
 router.route("/get-projects").get(verifyJwt(worker), getProjects("worker"))
 router.route("/post-complaints").get(verifyJwt(worker), postComplaints)
 router.route("/profile-image").patch(verifyJwt(worker),profileImageUpload.single("image"),uploaduserProfileImage);
+
+
+router.route("/get-communications/:conversationId/messages").get(verifyJwt(worker), getConversationMessages)
+router.route("/get-communications").get(verifyJwt(worker), getCommunications)
+router.route("/start-conversation").post(verifyJwt(worker), startConversation)
+router.route("/leave-group").post(verifyJwt(worker), leaveGroup)
+router.route("/block-conversation").post(verifyJwt(worker), blockConversation)
 
 export default router

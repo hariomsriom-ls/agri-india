@@ -11,6 +11,8 @@ import { getReviews, postReviews, deleteReview } from "../../controllers/reviews
 import { getNotifications } from "../../controllers/notifiications.controller.js";
 import { getComplaints } from "../../controllers/complaint.controllers.js";
 import { getProjects } from "../../controllers/project.controllers.js";
+import { startConversation, leaveGroup, blockConversation, getCommunications } from "../../controllers/conversation.controller.js";
+import { getConversationMessages } from "../../controllers/message.controller.js";
 import {uploaduserProfileImage} from "../../services/uploadProfileImage.js"
 import { upload, profileImageUpload } from "../../middlewares/multer.middleware.js";
 import { getLandRecords, verifyLand } from "../../controllers/record.controller,js/landRecord.controller.js";
@@ -45,5 +47,12 @@ router.route("/profile-image").patch(verifyJwt(authority), (req, res, next) => {
 router.route("/update-user-details").patch( verifyJwt(authority), profileUpdateUser)
 router.route("/get-land-records").get(verifyJwt(authority), getLandRecords)
 router.route("/verify-land-records/:landrecordId").patch(verifyJwt(authority), verifyLand)
+
+
+router.route("/get-communications/:conversationId/messages").get(verifyJwt(authority), getConversationMessages)
+router.route("/get-communications").get(verifyJwt(authority), getCommunications)
+router.route("/start-conversation").post(verifyJwt(authority), startConversation)
+router.route("/leave-group").post(verifyJwt(authority), leaveGroup)
+router.route("/block-conversation").post(verifyJwt(authority), blockConversation)
 
 export default router
