@@ -9,11 +9,24 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 const userModels = { worker, landowner, authority: organizationauthority };
 
 export const getPaymentDetails = asyncHandler(async (req, res) => {
+  try{
   const userId = req.user?._id;
   if (!userId) throw new ApiError(401, "Unauthorized request");
   // Authority accounts use the model name rather than a stored role field.
   const role = (req.user.role || req.user.constructor?.modelName || "").toLowerCase();
   if (!Object.hasOwn(userModels, role)) throw new ApiError(400, "Invalid user role");
+
+
+    const User = req.user;
+
+    if (!userId || !role) {
+      throw new ApiError(401, "Unauthorized request");
+    }
+    const UserModel = userModels[role.toLowerCase()];
+    
+     if (!UserModel) {
+          throw new ApiError(400, "Invalid user role");
+    }
 
   // Aggregation does not cast string worker IDs to legacy ObjectId references.
   const userIds = [userId];
@@ -48,6 +61,10 @@ export const getPaymentDetails = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(
     200, { PaymentData: payment, transactionData: transaction }, "Payments fetched successfully",
   ));
+}
+catch(err){
+
+}
 });
 
 

@@ -117,6 +117,27 @@ function handleChangePassword(){
   return (
     <>
     <div className="min-h-full bg-[#f7f9f8] px-4 py-6 text-slate-800 sm:px-7">
+            {/* Topbar */}
+        <header className="flex h-20 items-center justify-between border-b bg-white px-8">
+          <h1 className="text-2xl font-semibold text-gray-900">Profile</h1>
+
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/profile.jpg"
+              alt="Profile"
+              className="h-10 w-10 rounded-full object-cover"
+            />
+
+            <div>
+              <p className="text-sm font-medium text-gray-900">
+                {user.fullName}
+              </p>
+
+              <p className="text-xs text-gray-500">{user.role}</p>
+            </div>
+          </div>
+        </header>
+         <div className="p-7"></div>
       
           {/* Profile Header */}
           <section className="mb-6 flex items-center justify-between rounded-xl border bg-white p-6 shadow-sm">

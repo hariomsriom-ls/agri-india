@@ -1,7 +1,7 @@
 import mongoose, { Schema }from "mongoose";
 
 const DistrictSchema = new mongoose.Schema({
-     _id: Number,
+     id: Number,
  name: {type: String,required: true,trim:true},
   state: {
     type: Number,

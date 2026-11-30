@@ -13,6 +13,7 @@ const userModels = {
 };
 
 export const getComplaints = asyncHandler(async (req, res) => {
+    try{
     const User = req.user;
     const userId = User?._id;
     const role = User?.role ?? User?.constructor?.modelName;
@@ -24,7 +25,7 @@ export const getComplaints = asyncHandler(async (req, res) => {
 
         const filter = role === "landowner"
           ? { complaintfrom: userId, ComplaintFromModel: "landowner" }
-          : { complaintto: userId };
+          : { complaintto: userId, ComplaintFromModel: UserModel };
 
         const complaint = await Complaint.aggregate([
             {
@@ -35,17 +36,24 @@ export const getComplaints = asyncHandler(async (req, res) => {
         return res.status(200).json(
            new ApiResponse(200,  {ComplaintData: complaint},"complaints fetched successfully",)
          );
-});
+        } 
+  catch (error) {
+        throw new ApiError(404, "Failed to fetch userComplaints", error);  
+      }
+    }
+);
 
 
 export const postComplaints = asyncHandler(async(req,res) => {
-    const { category, message } = req.body ?? {};
+    try{
+    const { category, message, date } = req.body ?? {};
     const userId = req.user?._id;
     const role = req.user?.role ?? req.user?.constructor?.modelName;
     if (!role || !userId) throw new ApiError(401, "Unauthorized access");
     if (!["landowner", "worker"].includes(role)) {
         throw new ApiError(403, "Only landowners and workers can submit complaints");
     }
+
     if (typeof category !== "string" || !category.trim() || typeof message !== "string" || !message.trim()) {
         throw new ApiError(400, "Complaint category and description are required");
     }
@@ -75,5 +83,14 @@ export const postComplaints = asyncHandler(async(req,res) => {
         ComplaintFromModel: role,
         ...(recipientId ? { complaintto: recipientId, ComplaintToModel: "authority" } : {}),
     });
-    return res.status(201).json(new ApiResponse(201, { complaint }, "Complaint registered successfully"));
+
+
+    if(!complaint){
+        throw new ApiError(401, "some issue occured while registering the complaint")
+    }  
+    return res.status(200).json(new ApiResponse(200,{},"Complaint registered successfully"));
+
+    } catch (error) {
+        throw new ApiError(404, "Failed to fetch userComplaints", error); 
+}
 });

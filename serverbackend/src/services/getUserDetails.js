@@ -37,6 +37,7 @@ export const getUserDetails = async (req, res, next) => {
      );
   } catch (error) {
     next(error);
+     throw new ApiError(404, "Failed to fetch user details", error);
     
   }
 };

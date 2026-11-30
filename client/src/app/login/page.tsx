@@ -7,7 +7,7 @@ import api from "@/utils/services";
 import { useRouter } from "next/navigation";
 import axios from "axios"
 import { ResponseCard } from "@/components/cards/registrationlogin/response";
-import { updateUserData, updateProfileImage, setUser } from "@/features/user";
+import { updateUser, uploadProfileImage, setUser } from "@/features/user";
 import { setAuth } from "@/features/auth";
 import { useAppSelector } from "@/store/hooks";
 
@@ -60,6 +60,21 @@ function Feature({ icon, label }: FeatureProps) {
   );
 }
 
+function GoogleLogin(){
+  const responseGoogle = async (authResult)=>{
+    try{
+
+    }
+    catch(err){
+
+    }
+  }
+  const googleLogin = useGoogleLogin({
+    onSuccess: responseGoogle,
+    onError: responseGoogle,
+    flow: 'auth-code'
+  })
+}
 export default function Loginpage() {
   const [selectedRole, setSelectedRole] = useState<Role>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -118,6 +133,7 @@ export default function Loginpage() {
         setLoading(false);
       };
   }
+
   
   return (
        <main className="min-h-screen bg-[rgba(229, 231, 228, 0.92)] p-3 sm:p-5">

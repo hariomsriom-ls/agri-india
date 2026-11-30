@@ -1,7 +1,7 @@
 import mongoose, { Schema }from "mongoose";
 
 const StateSchema = new mongoose.Schema({
-     _id: Number,
+     id: Number,
  name: {type: String,required: true,unique: true,
   },
     country: {

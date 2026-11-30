@@ -150,6 +150,45 @@ const changeCurrentPassword = asyncHandler(async(req,res) => {
     return res.status(200).json(new ApiResponse(200, {}, "Password changed successfully"))
 })
 
+const profileCompleteLandOwner = asyncHandler(async(req, res) => {
+    const {address, bankaccount, IFSCcode } = req.body
+    if(
+        [address, bankaccount, IFSCcode].some((fields) => field?.trim() === "")
+    ){
+        throw new ApiError(400, "all fields required")
+    }
+    const imageLocalPath = req.files?.image[0]?.path;
+    const governmentIdLocalPath = req.files?.governmentId[0]?.path;
+
+    const image = await uploadOnCloudinary(imageLocalPath)
+    const governmentId = await uploadOnCloudinary(governmentIdLocalPath)
+
+    const landOwnerId = req.landOwner?._id
+    const updateProfilelandOwner = await landowner.findByIdAndUpdate(landOwnerId,
+        {
+            $set: {
+                address, bankaccount, IFSCcode,
+                 image: image?.url || "",
+                 governmentId: governmentId.url || ""
+            },
+        },
+        {
+            new: true,
+            runValidators: false
+        }
+    ).select("-password -refreshToken");
+
+
+    if(!updateProfilelandOwner){
+        throw new ApiError(404,"landowner not found" )
+    }
+
+    return res.status(200).json(
+        new ApiResponse(200, updateProfilelandOwner, "details added successfully")
+    )
+
+})
+
 
 
 export {
@@ -158,4 +197,5 @@ export {
      logoutLandOwner,
      refreshAccessToken,
      changeCurrentPassword,
+     profileCompleteLandOwner,
      }

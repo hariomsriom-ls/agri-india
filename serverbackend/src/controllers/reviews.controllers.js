@@ -60,6 +60,7 @@ export const deleteReview = asyncHandler(async (req, res) => {
 });
 
 export const postReviews = asyncHandler(async(req,res) => {
+    try{
     const { category, message, rating, suggestion = "", contact = false } = req.body ?? {};
     const userId = req.user?._id;
     const role = req.user?.role;
@@ -88,7 +89,13 @@ export const postReviews = asyncHandler(async(req,res) => {
         status: "Submitted",
     });
 
+    if(!review){
+      throw new ApiError(400, "Something went wrong while Registering the review")
+    }
     return res.status(201).json(
         new ApiResponse(201, { reviewData: review }, "Review submitted successfully")
     );
+}catch(error){
+throw new ApiError(404, "Failed to fetch userComplaints", error);
+}
 });
