@@ -10,6 +10,7 @@ import { ResponseCard } from "@/components/cards/registrationlogin/response";
 import { updateUser, uploadProfileImage, setUser } from "@/features/user";
 import { setAuth } from "@/features/auth";
 import { useAppSelector } from "@/store/hooks";
+import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
 
 
 type Role = "landowner" | "worker" | "authority" | null;
@@ -60,21 +61,7 @@ function Feature({ icon, label }: FeatureProps) {
   );
 }
 
-function GoogleLogin(){
-  const responseGoogle = async (authResult)=>{
-    try{
 
-    }
-    catch(err){
-
-    }
-  }
-  const googleLogin = useGoogleLogin({
-    onSuccess: responseGoogle,
-    onError: responseGoogle,
-    flow: 'auth-code'
-  })
-}
 export default function Loginpage() {
   const [selectedRole, setSelectedRole] = useState<Role>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -133,6 +120,46 @@ export default function Loginpage() {
         setLoading(false);
       };
   }
+
+const handleGoogleLogin = async (credentialResponse: CredentialResponse) => {
+     const googleidToken = credentialResponse.credential;
+  if (!googleidToken) {
+    setLoginError("Google did not return a credential.");
+    setShowResponse(true);
+    return;
+  }
+  try{
+    const response = await api.post("/authorization/google", { googleidToken })
+    const [role, user] = Object.entries(response.data.data)[0] ?? [];
+     if (!role || !user) {
+      throw new Error("User data was missing from the login response.");
+    }
+    switch (role) {
+      case "landowner":
+        router.replace("/Landowner/LandownerDashboard");
+        break;
+
+      case "worker":
+        router.replace("/Worker/WorkerDashboard");
+        break;
+
+      case "authority":
+        router.replace("/Authority/authorityDashboard");
+        break;
+
+      default:
+        console.error("Invalid user role");
+    }
+
+  } catch (error) {
+    setLoginError(
+      axios.isAxiosError(error)
+        ? error.response?.data?.message || "Google login failed."
+        : "Google login failed."
+    );
+    setShowResponse(true);
+  }
+};
 
   
   return (
@@ -304,19 +331,21 @@ export default function Loginpage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <button
-                type="button"
-                className="flex h-14 items-center justify-center gap-3 rounded-lg border-2 border-[#d4d0c7] bg-[#fffdfa] font-semibold hover:border-[#9b9b84]"
-              >
-                <FcGoogle className="text-2xl" />
-                Google
-              </button>
+              <GoogleLogin
+                onSuccess={handleGoogleLogin}
+                onError={() => {
+                  setLoginError("Google login failed.");
+                  setShowResponse(true);
+                }}
+    
+                />
+                {/*<FcGoogle className="text-2xl" />*/}
 
               <button
                 type="button"
-                className="flex h-14 items-center justify-center gap-3 rounded-lg border-2 border-[#d4d0c7] bg-[#fffdfa] font-semibold hover:border-[#9b9b84]"
+                className="flex h-10 items-center justify-center gap-3 rounded-sm border-1 border-[#d4d0c7] bg-white hover:border-[#9b9b84] text-sm hover:bg-blue-50 "
               >
-                <FiMessageSquare className="text-xl" />
+                <FiMessageSquare className="text-sm" />
                 Phone OTP
               </button>
             </div>
@@ -324,7 +353,7 @@ export default function Loginpage() {
             <p className="text-center text-[#655746]">
               New here?{" "}
               <a
-                href="/register"
+                href="/registration"
                 className="font-bold text-[#59634d] hover:underline"
               >
                 Register now.

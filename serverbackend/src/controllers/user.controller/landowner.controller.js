@@ -75,6 +75,9 @@ const loginLandOwner = asyncHandler(async(req, res) => {
     provide new access token
     at logout destroy access and refresh token*/
     const {role,login, password,keepSignedIn} = req.body;
+    if(!role || !password || !login){
+        throw new ApiError(200, "Login data not fetched successfully")
+    }
     const loginData = await userLogin(login,role,password);
     const landOwner = await findUser(loginData, role,password);
 

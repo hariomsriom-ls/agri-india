@@ -4,12 +4,12 @@ import { Address} from "../address/address.js"
 import bcrypt from "bcrypt";
 
 const workerSchema = new Schema({
-    _id: String,
     role: {type: String,enum: ["worker"],default: "worker",immutable: true},
     fullName: {type: String,required: true,trim: true,index: true},
     address: {type: mongoose.Schema.Types.ObjectId,ref: "Address"},
     workingZone: {type: String,required: true,},
     mobileNumber: {type: Number,required: true,unique: true,trim: true},
+    email: {type: String,unique: true,lowercase: true,trim: true},
     userName: {type: String,required: true, unique: true,trim: true,index: true},
     password: {type: String,required: [true,'password is required']},
     image: { type: String,required: true},
@@ -39,7 +39,7 @@ workerSchema.methods.generateAccessToken = function(){
     return jwt.sign({
         _id: this._id,
         userName: this.userName,
-        fullName: this.fullName
+        email: this.email
     },
         process.env.ACCESS_TOKEN_SECRET,
         {
