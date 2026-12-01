@@ -1,5 +1,5 @@
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import { asyncHandler } from "../utils/asynchandler.js";
 import { OAuth2Client } from "google-auth-library";
 import { GOOGLE_CLIENT_ID } from "../utils/googleConfig.js";
 import { user as User } from "../models/users/user.js";

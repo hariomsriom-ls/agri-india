@@ -1,7 +1,7 @@
 import { Conversation } from "../models/conversation.js";
 import { Message } from "../models/message.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import { asyncHandler } from "../utils/asynchandler.js";
 
 export const getConversationMessages = asyncHandler(async (req, res) => {
   const userId = req.user?._id;

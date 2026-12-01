@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { project } from "../models/project.js";
 import { landRecord } from "../models/record/landrecord.js";
 import { ApiError, ApiResponse } from "../utils/ApiResponse.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import { asyncHandler } from "../utils/asynchandler.js";
 
 
 export const getProjects = (role) => asyncHandler(async (req, res) => {

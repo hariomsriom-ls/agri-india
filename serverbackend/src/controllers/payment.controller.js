@@ -4,7 +4,7 @@ import { landowner } from "../models/users/landowner.js";
 import { organizationauthority } from "../models/users/authority.js";
 import { Payment } from "../models/payment.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import { asyncHandler } from "../utils/asynchandler.js";
 
 const userModels = { worker, landowner, authority: organizationauthority };
 

@@ -3,7 +3,7 @@ import { authority } from "../models/users/authority.js";
 import { worker } from "../models/users/workers.js";
 import { landRecord } from "../models/record/landrecord.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
-import { asyncHandler } from "../utils/asyncHandler.js";
+import { asyncHandler } from "../utils/asynchandler.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
 import { v2 as cloudinary } from "cloudinary";
 import { unlink } from "node:fs/promises";

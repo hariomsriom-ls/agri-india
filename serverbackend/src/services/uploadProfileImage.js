@@ -2,7 +2,7 @@ import {worker} from "../models/users/workers.js";
 import {landowner} from "../models/users/landowner.js";
 import {organizationauthority} from "../models/users/authority.js";
 import { ApiResponse, ApiError } from "../utils/ApiResponse.js";
-import {asyncHandler} from "../utils/asyncHandler.js"
+import {asyncHandler} from "../utils/asynchandler.js"
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
 import { v2 as cloudinary } from "cloudinary";
 import { unlink } from "node:fs/promises";

@@ -1,5 +1,5 @@
 import allowedauthorites from "../../models/record/allowedauthoritesrecord";
-import { asyncHandler } from "../../utils/asyncHandler";
+import { asyncHandler } from "../../utils/asynchandler";
 import { ApiError} from "../../utils/ApiError";
 import { ApiResponse } from "../../utils/ApiResponse";
 import registrationValidations from "../../validations/registration.validations";
