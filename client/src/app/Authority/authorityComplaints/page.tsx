@@ -38,7 +38,9 @@ function MetricCard({ value, label, icon, cardClass, iconClass }: {
   return (
     <article className={"flex min-h-[112px] items-center gap-3 rounded-lg border border-slate-100 px-4 " + cardClass}>
       <span className={"flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl " + iconClass}>{icon}</span>
-      <div className="min-w-0"><p className="break-words text-2xl font-extrabold leading-none text-slate-950">{value}</p><p className="mt-2 text-xs font-semibold text-slate-700">{label}</p></div>
+      <div className="min-w-0"><p className="break-words text-2xl font-extrabold leading-none text-slate-950">{value}</p>
+      <p className="mt-2 text-xs font-semibold text-slate-700">{label}</p>
+      </div>
     </article>
   );
 }

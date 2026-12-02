@@ -10,6 +10,8 @@ import {
   addressSchema, workerAddressSchema, bankSchema, workerImagesSchema,
 } from "@/validations/registration";
 import { useRegistrationStep } from "./useRegistrationStep";
+import Dropdown from "@/components/ui/Dropdown";
+import { useLocationDropdowns } from "@/hooks/useLocationDropdowns";
 
 export interface WorkerPersonalInfoFormRef {
   saveData: () => boolean;
@@ -138,6 +140,14 @@ export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=>
                 state: WorkerformData.state || "",
                 pincode: WorkerformData.pincode || ""
     });
+    const locations = useLocationDropdowns({
+     value: {
+       country: stepData.country || "",
+       state: stepData.state || "",
+       district: stepData.district || "",
+     },
+     onChange: (changes) => setStepData((previous) => ({ ...previous, ...changes })),
+   });
 
     useImperativeHandle(ref, () => ({
         saveData: () => {
@@ -195,50 +205,37 @@ export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=>
                  onChange={(e)=> setStepData({ ...stepData, landmark: e.target.value })}
                  required />
 
-                  <InputField
-                 label="Country"
-                 labelclassName="text-white"
-                 name="wocountry"
-                 placeholder="Enter House no"
-                 className="text-white hover:text-black"
-                 error={errors.country}
-                 value={stepData.country}
-                 onChange={(e)=> setStepData({ ...stepData, country: e.target.value })}
-                 required />
-
-              <InputField
-                label="city"
-                labelclassName="text-white"
-                name="Workercity"
-                placeholder="Enter city"
-                className="text-white hover:text-black"
-                error={errors.city}
-                 value={stepData.city}
-                 onChange={(e)=> setStepData({ ...stepData, city: e.target.value })}
-                 required />
-
-             <InputField
-                 label="district"
-                 labelclassName="text-white"
-                 name="Workerdistrict"
-                 placeholder="district"
-                 className="text-white hover:text-black"
-                 error={errors.district}
-                 value={stepData.district}
-                 onChange={(e)=> setStepData({ ...stepData, district: e.target.value })}
-                  required />
-
-            <InputField
-                label="state"
-                labelclassName="text-white"
-                name="Workerstate"
-                placeholder="Enter state"
-                className="text-white hover:text-black"
-                error={errors.state}
-                 value={stepData.state}
-                 onChange={(e)=> setStepData({ ...stepData, state: e.target.value })}
-                 required />
-
+                    <Dropdown {...locations.country}
+                    labelclassName="text-white"
+                     id="country" 
+                     required 
+                     error={locations.country.error || errors.country} 
+                     className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"
+                     />
+                    <Dropdown {...locations.state} 
+                    labelclassName="text-white"
+                    id="state" 
+                    required 
+                    error={locations.state.error || errors.state} 
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"/>
+                    <Dropdown {...locations.district} 
+                    labelclassName="text-white"
+                    id="district" 
+                    required 
+                    error={locations.district.error || errors.district}
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200" />
              <InputField
                  label="pincode"
                  labelclassName="text-white"
@@ -535,6 +532,14 @@ export const AuthorityAddressForm = forwardRef<AuthorityAddressFormRef>((props, 
                 state: AuthorityformData.state || "",
                 pincode: AuthorityformData.pincode || ""
     });
+    const locations = useLocationDropdowns({
+        value: {
+            country: stepData.country || "",
+            state: stepData.state || "",
+            district: stepData.district || "",
+        },
+        onChange: (changes) => setStepData((previous) => ({ ...previous, ...changes })),
+    });
 
     useImperativeHandle(ref, () => ({
         saveData: () => {
@@ -580,16 +585,37 @@ export const AuthorityAddressForm = forwardRef<AuthorityAddressFormRef>((props, 
                  onChange={(e) => {setStepData({ ...stepData, landmark: e.target.value }) }}
                   required />
 
-                  <InputField
-                 label="Country"
-                 labelclassName="text-white"
-                 name="aucountry"
-                 placeholder="Enter House no"
-                 className="text-white hover:text-black"
-                  error={errors.country}
-                 value={stepData.country}
-                 onChange={(e) => {setStepData({ ...stepData, country: e.target.value }) }}
-                 required />
+                <Dropdown {...locations.country}
+                    labelclassName="text-white"
+                     id="country" 
+                     required 
+                     error={locations.country.error || errors.country} 
+                     className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"
+                     />
+                    <Dropdown {...locations.state} 
+                    labelclassName="text-white"
+                    id="state" 
+                    required 
+                    error={locations.state.error || errors.state} 
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"/>
+                    <Dropdown {...locations.district} 
+                    labelclassName="text-white"
+                    id="district" 
+                    required 
+                    error={locations.district.error || errors.district}
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200" />
 
               <InputField
                 label="city"
@@ -600,28 +626,6 @@ export const AuthorityAddressForm = forwardRef<AuthorityAddressFormRef>((props, 
                  error={errors.city}
                  value={stepData.city}
                  onChange={(e) => {setStepData({ ...stepData, city: e.target.value }) }}
-                 required />
-
-             <InputField
-                 label="district"
-                 labelclassName="text-white"
-                 name="audistrict"
-                 placeholder="district"
-                  error={errors.district}
-                 value={stepData.district}
-                 onChange={(e) => {setStepData({ ...stepData, district: e.target.value }) }}
-                 className="text-white hover:text-black"
-                  required />
-
-            <InputField
-                label="state"
-                labelclassName="text-white"
-                name="austate"
-                placeholder="Enter state"
-                className="text-white hover:text-black"
-                 error={errors.state}
-                 value={stepData.state}
-                 onChange={(e) => {setStepData({ ...stepData, state: e.target.value }) }}
                  required />
 
              <InputField
@@ -819,6 +823,14 @@ export const LandownerAddressForm = forwardRef<LandownerAddressFormRef>((props, 
                 state: LandownerformData.state || "",
                 pincode: LandownerformData.pincode || ""
     });
+    const locations = useLocationDropdowns({
+        value: {
+            country: stepData.country || "",
+            state: stepData.state || "",
+            district: stepData.district || "",
+        },
+        onChange: (changes) => setStepData((previous) => ({ ...previous, ...changes })),
+    });
 
     useImperativeHandle(ref, () => ({
         saveData: () => {
@@ -864,16 +876,41 @@ export const LandownerAddressForm = forwardRef<LandownerAddressFormRef>((props, 
                  onChange={(e) => {setStepData({ ...stepData, landmark: e.target.value }) }}
                   required />
 
-                  <InputField
-                 label="Country"
-                 labelclassName="text-white"
-                 name="locountry"
-                 placeholder="Enter House no"
-                 className="text-white hover:text-black"
-                  error={errors.country}
-                 value={stepData.country}
-                 onChange={(e) => {setStepData({ ...stepData, country: e.target.value }) }}
-                 required />
+
+                <Dropdown {...locations.country}
+                    labelclassName="text-white"
+                     id="country" 
+                     required 
+                     error={locations.country.error || errors.country} 
+                     className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"
+                     />
+                     
+                    <Dropdown {...locations.state} 
+                    labelclassName="text-white"
+                    id="state" 
+                    required 
+                    error={locations.state.error || errors.state} 
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200"/>
+
+                    <Dropdown {...locations.district} 
+                    labelclassName="text-white"
+                    id="district" 
+                    required 
+                    error={locations.district.error || errors.district}
+                    className="text-white 
+                     hover:text-black w-full rounded-xl border border-gray-300 px-2 py-2 hover:bg-gray-100
+                   outline-none transition 
+                   focus:border-green-600 focus:bg-gray-200
+                   focus:ring-1 focus:ring-green-200" />
+
 
               <InputField
                 label="city"
@@ -884,28 +921,6 @@ export const LandownerAddressForm = forwardRef<LandownerAddressFormRef>((props, 
                  error={errors.city}
                  value={stepData.city}
                  onChange={(e) => {setStepData({ ...stepData, city: e.target.value }) }}
-                 required />
-
-             <InputField
-                 label="district"
-                 labelclassName="text-white"
-                 name="lodistrict"
-                 placeholder="district"
-                  error={errors.district}
-                 value={stepData.district}
-                 onChange={(e) => {setStepData({ ...stepData, district: e.target.value }) }}
-                 className="text-white hover:text-black"
-                  required />
-
-            <InputField
-                label="state"
-                labelclassName="text-white"
-                name="lostate"
-                placeholder="Enter state"
-                className="text-white hover:text-black"
-                 error={errors.state}
-                 value={stepData.state}
-                 onChange={(e) => {setStepData({ ...stepData, state: e.target.value }) }}
                  required />
 
              <InputField

@@ -14,6 +14,7 @@ export type DropdownProps = Omit<
   "children" | "defaultValue" | "multiple" | "value" | "onChange"
 > & {
   label: string;
+  labelclassName: string;
   name: string;
   value: string;
   options: readonly DropdownOption[];
@@ -27,6 +28,7 @@ export type DropdownProps = Omit<
 
 export default function Dropdown({
   label,
+  labelclassName,
   id,
   value,
   options,
@@ -51,7 +53,7 @@ export default function Dropdown({
     <div className="flex w-full flex-col gap-2">
       <label
         htmlFor={selectId}
-        className="border-r border-gray-300 px-4 py-3 font-semibold"
+        className={labelclassName}
       >
         {label}
       </label>
@@ -63,10 +65,7 @@ export default function Dropdown({
         disabled={disabled || loading || options.length === 0}
         aria-busy={loading}
         aria-describedby={[describedBy, error ? errorId : undefined].filter(Boolean).join(" ") || undefined}
-        className={cn(
-          "w-full rounded-xl border border-slate-300 bg-white py-3 pl-4 pr-6 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500",
-          className,
-        )}
+        className={ className}
       >
         <option value="" disabled>
           {placeholder}

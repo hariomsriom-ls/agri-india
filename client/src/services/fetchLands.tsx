@@ -8,15 +8,16 @@ export function useFetchLands() {
   const dispatch = useAppDispatch();
   const role = useAppSelector((state) => state.auth.role);
   const { data: lands, status, error } = useAppSelector((state) => state.lands);
+  const canFetchLands = role === "landowner" || role === "authority";
 
   useEffect(() => {
-    if (role === "landowner" && status === "idle") {
+    if (canFetchLands && status === "idle") {
       void dispatch(fetchUserLand());
     }
-  }, [dispatch, role, status]);
+  }, [canFetchLands, dispatch, status]);
 
   const retry = () => {
-    if (role === "landowner" && status !== "loading") {
+    if (canFetchLands && status !== "loading") {
       void dispatch(fetchUserLand());
     }
   };

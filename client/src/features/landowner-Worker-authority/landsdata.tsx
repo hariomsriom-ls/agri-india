@@ -38,12 +38,20 @@ const initialState: UserLandState = {
     error: null,
 };
 
-export const fetchUserLand = createAsyncThunk<LandRecord[], void, { rejectValue: string }>(
+export const fetchUserLand = createAsyncThunk<
+    LandRecord[],
+    void,
+    { rejectValue: string; state: { auth: { role: "worker" | "landowner" | "authority" | null } } }
+>(
     "Lands/fetchLand",
-    async (_, { rejectWithValue }) => {
+    async (_, { getState, rejectWithValue }) => {
         try {
+            const role = getState().auth.role;
+            const endpoint = role === "authority"
+                ? "/authority/get-land-records"
+                : "/landowner/get-land-details";
             const response = await api.get<{ data: { LandRecordData?: LandRecord[] } }>(
-                "/landowner/get-land-details",
+                endpoint,
                 { withCredentials: true }
             );
             return response.data.data.LandRecordData ?? [];

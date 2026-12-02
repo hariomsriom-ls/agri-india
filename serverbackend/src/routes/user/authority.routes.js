@@ -15,8 +15,10 @@ import { startConversation, leaveGroup, blockConversation, getCommunications } f
 import { getConversationMessages } from "../../controllers/message.controller.js";
 import {uploaduserProfileImage} from "../../services/uploadProfileImage.js"
 import { upload, profileImageUpload } from "../../middlewares/multer.middleware.js";
-import { getLandRecords, verifyLand } from "../../controllers/record.controller,js/landRecord.controller.js";
-import {profileUpdateUser} from "../../services/updateProfile.js"
+import { getLandRecords, verifyLand } from "../../controllers/record.controller/landRecord.controller.js";
+import {profileUpdateUser} from "../../services/updateProfile.js";
+import {getLandowners} from "../../controllers/record.controller/verifiedLandowner.controller.js";
+import {getverifiedWorkers} from "../../controllers/record.controller/verifiedWorker.controller.js";
 const router = Router()
 
 router.route("/register-authority").post(registerAuthority)
@@ -26,12 +28,14 @@ router.route("/accept-register-worker").post(acceptWorker)
 router.route("/reject-worker").post(rejectWorker)
 router.route("/worker-approvallist").post(showPendingWorkerList)
 router.route("/refresh-access-token").post(refreshAccessToken)
+
 router.route("/get-user-details").get(verifyJwt(authority), getUserDetails)
 router.route("/get-payment-details").get(verifyJwt(authority), getPaymentDetails)
 router.route("/get-Review-details").get(verifyJwt(authority), getReviews)
 router.route("/get-notifications").get(verifyJwt(authority), getNotifications)
 router.route("/get-complaints").get(verifyJwt(authority), getComplaints)
 router.route("/get-projects").get(verifyJwt(authority), getProjects("authority"))
+
 router.route("/post-Review").post(verifyJwt(authority), postReviews)
 router.route("/post-reviews").post(verifyJwt(authority), postReviews)
 router.route("/delete-Review/:reviewId").delete(verifyJwt(authority), deleteReview)
@@ -54,5 +58,8 @@ router.route("/get-communications").get(verifyJwt(authority), getCommunications)
 router.route("/start-conversation").post(verifyJwt(authority), startConversation)
 router.route("/leave-group").post(verifyJwt(authority), leaveGroup)
 router.route("/block-conversation").post(verifyJwt(authority), blockConversation)
+
+router.route("/get-verified-Workers").get(verifyJwt(authority), getLandowners)
+router.route("/get-verified-landowners").get(verifyJwt(authority), getverifiedWorkers)
 
 export default router

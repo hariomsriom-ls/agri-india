@@ -10,7 +10,7 @@ const authoritySchema = new Schema({
     authorityid:{type: String,required: true},
     fullName: {type: String,required: true,trim: true},
     address: {type: mongoose.Schema.Types.ObjectId,ref: "Address"},
-    workingZone: {type: String,required: true,},
+    workingZone: {type: mongoose.Schema.Types.ObjectId,ref: "Address", required: true},
     Department: { type: String,required: true,},
     email: {type: String,required: true,unique: true,lowercase: true,trim: true},
     contactNumber: {type: Number,required: true,unique: true,trim: true},

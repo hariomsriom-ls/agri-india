@@ -1,6 +1,10 @@
 "use client";
 
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useFetchLands } from "@/services/fetchLands";
+import { useFetchPayments } from "@/services/fetchPayments";
+import type { LandRecord } from "@/features/landowner-Worker-authority/landsdata";
+import type { UserPayment } from "@/features/landowner-Worker-authority/paymenthistory";
 import { LuCalendarDays, LuChevronDown, LuChevronLeft, LuChevronRight, LuEye, LuFileText, LuIndianRupee,
    LuLayers, LuMapPin, LuPencil, LuPlus, LuSearch, LuSprout, LuUserRound,LuX,
 } from "@/components/ui/icons";
@@ -22,17 +26,6 @@ type PlotForm = Omit<Plot, "leasePeriod"> & {
   leaseEnd: string;
 };
 
-const initialPlots: Plot[] = [
-  { id: "PLT-001", landowner: "Rajesh Kumar", location: "Rampur, Block A", area: "2.5", status: "Used", leasePeriod: "01 Jan 2024 – 31 Dec 2026", payment: "1,20,000" },
-  { id: "PLT-002", landowner: "Sita Devi", location: "Kalyanpur, Block B", area: "1.0", status: "Unused", leasePeriod: "–", payment: "–" },
-  { id: "PLT-003", landowner: "Mohan Singh", location: "Bhawanipur, Block A", area: "3.0", status: "Used", leasePeriod: "01 Jul 2023 – 30 Jun 2025", payment: "1,50,000" },
-  { id: "PLT-004", landowner: "Sunita Patel", location: "Rampur, Block C", area: "1.5", status: "Used", leasePeriod: "01 Jan 2025 – 31 Dec 2028", payment: "90,000" },
-  { id: "PLT-005", landowner: "Vikram Yadav", location: "Kalyanpur, Block A", area: "2.0", status: "Unused", leasePeriod: "–", payment: "–" },
-  { id: "PLT-006", landowner: "Anita Sharma", location: "Devganj, Block B", area: "4.0", status: "Used", leasePeriod: "01 Apr 2024 – 31 Mar 2027", payment: "2,00,000" },
-  { id: "PLT-007", landowner: "Ramesh Patel", location: "Bhawanipur, Block C", area: "1.8", status: "Unused", leasePeriod: "–", payment: "–" },
-  { id: "PLT-008", landowner: "Kavita Singh", location: "Rampur, Block A", area: "2.2", status: "Used", leasePeriod: "01 Oct 2023 – 30 Sep 2026", payment: "1,10,000" },
-];
-
 const emptyForm: PlotForm = {
   id: "",
   landowner: "",
@@ -44,20 +37,31 @@ const emptyForm: PlotForm = {
   payment: "",
 };
 
-const payments = [
-  ["12 Aug 2025", "PLT-006", "Anita Sharma", "2,00,000"],
-  ["05 Aug 2025", "PLT-003", "Mohan Singh", "1,50,000"],
-  ["28 Jul 2025", "PLT-001", "Rajesh Kumar", "1,20,000"],
-  ["15 Jul 2025", "PLT-008", "Kavita Singh", "1,10,000"],
-  ["02 Jul 2025", "PLT-004", "Sunita Patel", "90,000"],
-];
-
 const expiringLeases = [
   ["PLT-003", "Mohan Singh", "30 Jun 2025", "18", "warning"],
   ["PLT-008", "Kavita Singh", "30 Sep 2025", "110", "warning"],
   ["PLT-001", "Rajesh Kumar", "31 Dec 2026", "500", "safe"],
   ["PLT-006", "Anita Sharma", "31 Mar 2027", "590", "safe"],
 ];
+
+function toPlot(land: LandRecord): Plot {
+  const isUsed = ["active", "in-use", "used"].includes(land.landStatus?.toLowerCase());
+  return {
+    id: land._id,
+    landowner: land.landowner,
+    location: [land.landLocation, land.landCity].filter(Boolean).join(", "),
+    area: String(land.landArea ?? 0),
+    status: isUsed ? "Used" : "Unused",
+    leasePeriod: land.rentPeriod ? `${land.rentPeriod} months` : "-",
+    payment: land.landRentPayments ? land.landRentPayments.toLocaleString("en-IN") : "-",
+  };
+}
+
+function paymentParty(payment: UserPayment) {
+  const party = payment.PaymentTo ?? payment.PaymentFrom;
+  if (Array.isArray(party)) return party.map(({ fullName }) => fullName).join(", ") || "-";
+  return party || "-";
+}
 
 function MetricCard({
   icon,
@@ -131,7 +135,9 @@ function Modal({ children, onClose, width = "max-w-lg" }: {
 }
 
 export default function AuthorityActiveRentals() {
-  const [plots, setPlots] = useState(initialPlots);
+  const { lands } = useFetchLands();
+  const { payments: storedPayments } = useFetchPayments("authority");
+  const [plots, setPlots] = useState<Plot[]>([]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("All Status");
   const [district, setDistrict] = useState("All Districts");
@@ -141,6 +147,19 @@ export default function AuthorityActiveRentals() {
   const [form, setForm] = useState<PlotForm>(emptyForm);
   const [formOpen, setFormOpen] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    setPlots(lands.map(toPlot));
+  }, [lands]);
+
+  const payments = useMemo(() => storedPayments.map((payment) => [
+    new Date(payment.paymentdate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    payment.paymentType,
+    paymentParty(payment),
+    payment.amount.toLocaleString("en-IN"),
+  ]), [storedPayments]);
+  const usedPlots = plots.filter((plot) => plot.status === "Used").length;
+  const totalPayments = storedPayments.reduce((total, payment) => total + payment.amount, 0);
 
   const filteredPlots = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -212,10 +231,10 @@ export default function AuthorityActiveRentals() {
         </header>
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          <MetricCard icon={<LuLayers />} iconClass="bg-emerald-100 text-emerald-600" cardClass="border-emerald-100 bg-gradient-to-r from-emerald-50 to-white" label="Total Plots" value="128" trend="12%" />
-          <MetricCard icon={<LuSprout />} iconClass="bg-blue-100 text-blue-600" cardClass="border-blue-100 bg-gradient-to-r from-blue-50 to-white" label="Used Plots" value="96" trend="8%" />
-          <MetricCard icon={<LuSprout />} iconClass="bg-orange-100 text-orange-600" cardClass="border-orange-100 bg-gradient-to-r from-orange-50 to-white" label="Unused Plots" value="32" trend="5%" trendDown />
-          <MetricCard icon={<LuIndianRupee />} iconClass="bg-emerald-100 text-emerald-600" cardClass="border-emerald-100 bg-gradient-to-r from-emerald-50 to-white" label="Total Payments" value="₹ 24.8 Lakhs" trend="18%" />
+          <MetricCard icon={<LuLayers />} iconClass="bg-emerald-100 text-emerald-600" cardClass="border-emerald-100 bg-gradient-to-r from-emerald-50 to-white" label="Total Plots" value={String(plots.length)} trend="" />
+          <MetricCard icon={<LuSprout />} iconClass="bg-blue-100 text-blue-600" cardClass="border-blue-100 bg-gradient-to-r from-blue-50 to-white" label="Used Plots" value={String(usedPlots)} trend="" />
+          <MetricCard icon={<LuSprout />} iconClass="bg-orange-100 text-orange-600" cardClass="border-orange-100 bg-gradient-to-r from-orange-50 to-white" label="Unused Plots" value={String(plots.length - usedPlots)} trend="" trendDown />
+          <MetricCard icon={<LuIndianRupee />} iconClass="bg-emerald-100 text-emerald-600" cardClass="border-emerald-100 bg-gradient-to-r from-emerald-50 to-white" label="Total Payments" value={`₹ ${totalPayments.toLocaleString("en-IN")}`} trend="" />
         </div>
 
         <div className="mt-3 grid gap-3 xl:grid-cols-[0.9fr_1.05fr_0.95fr]">
@@ -345,7 +364,7 @@ export default function AuthorityActiveRentals() {
               <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-bold text-slate-900">Recent Payments</h2><button type="button" onClick={() => showNotice("Showing all recent payments.")} className="text-xs font-semibold text-emerald-700 underline underline-offset-2">View All</button></div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[350px] text-left text-xs text-slate-700">
-                  <thead className="bg-slate-50 text-slate-600"><tr>{["Date", "Plot ID", "Landowner", "Amount (₹)"].map((item) => <th key={item} className="px-2 py-2 font-semibold last:text-right">{item}</th>)}</tr></thead>
+                  <thead className="bg-slate-50 text-slate-600"><tr>{["Date", "Payment Type", "Party", "Amount (₹)"].map((item) => <th key={item} className="px-2 py-2 font-semibold last:text-right">{item}</th>)}</tr></thead>
                   <tbody>{payments.map((payment) => <tr key={`${payment[0]}-${payment[1]}`} className="border-t border-slate-100">{payment.map((value, index) => <td key={`${value}-${index}`} className={`px-2 py-2.5 ${index === 3 ? "text-right font-semibold" : ""}`}>{value}</td>)}</tr>)}</tbody>
                 </table>
               </div>

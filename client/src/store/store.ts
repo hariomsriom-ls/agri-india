@@ -9,11 +9,14 @@ import UserComplaint from "@/features/landowner-Worker-authority/complaintsdata"
 import UserProject from "@/features/landowner-Worker-authority/projectsdata";
 import UserLand from "@/features/landowner-Worker-authority/landsdata";
 import UserCommunications from "@/features/landowner-Worker-authority/communicationsdata";
+import VerifiedWorkers from "@/features/landowner-Worker-authority/verifiedworkerdata";
+import VerifiedLandowners from "@/features/landowner-Worker-authority/verifiedlandownerdata";
 export const store = configureStore({
   reducer: {
     user: userReducer, auth: authReducer, payments: UserPaymentReducer, reviews: UserReviewReducer,
     notifications: UserNotification, documents: UserDocument, complaints: UserComplaint, projects: UserProject,
-    lands: UserLand, communications: UserCommunications,
+    lands: UserLand, communications: UserCommunications, verifiedWorkers: VerifiedWorkers,
+    verifiedLandowners: VerifiedLandowners,
 
   }
 })

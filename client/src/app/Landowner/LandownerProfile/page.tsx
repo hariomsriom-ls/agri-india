@@ -267,6 +267,8 @@ const updatedData = {
         {isEditing2 || isMainEditing ? (
           <>
                 <Dropdown {...locations.country} id="country" />
+                <Dropdown {...locations.state} id="state" />
+                <Dropdown {...locations.district} id="district" />
                 <ProfileInput
                     label="Village"
                     name="city"
@@ -275,9 +277,7 @@ const updatedData = {
                     onChange={handleChange}
                   />
 
-                <Dropdown {...locations.state} id="state" />
-                <Dropdown {...locations.district} id="district" />
-    
+              
                   <ProfileInput
                   label="Pincode"
                   name="pinCode"
