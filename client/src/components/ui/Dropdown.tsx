@@ -14,7 +14,7 @@ export type DropdownProps = Omit<
   "children" | "defaultValue" | "multiple" | "value" | "onChange"
 > & {
   label: string;
-  labelclassName: string;
+  labelclassName?: string;
   name: string;
   value: string;
   options: readonly DropdownOption[];
@@ -28,7 +28,7 @@ export type DropdownProps = Omit<
 
 export default function Dropdown({
   label,
-  labelclassName,
+  labelclassName = "text-sm font-medium text-gray-700",
   id,
   value,
   options,

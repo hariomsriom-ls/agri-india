@@ -18,11 +18,9 @@
         "name": "next"
       }
     ],
-    "baseUrl": "./src",
     "paths": {
-      "@/*": ["*"]
-    },
-    "ignoreDeprecations": "6.0"
+  "@/*": ["./src/*"]
+}
   },
   "include": [
     "next-env.d.ts",
