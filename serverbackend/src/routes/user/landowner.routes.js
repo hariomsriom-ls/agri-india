@@ -13,7 +13,7 @@ import multer from "multer";
 import { ApiError } from "../../utils/ApiResponse.js";
 import {uploaduserProfileImage} from "../../services/uploadProfileImage.js"
 import { profileUpdateUser } from "../../services/updateProfile.js";
-import { getLandRecords, deleteLandDetails, addLandDetails } from "../../controllers/record.controller,js/landRecord.controller.js";
+import { getLandRecords, deleteLandDetails, addLandDetails } from "../../controllers/record.controller/landRecord.controller.js";
 import { getLandownerDocuments, uploadDocument } from "../../controllers/documents.controller.js";
 import { getNotifications } from "../../controllers/notifiications.controller.js";
 import { startConversation, leaveGroup, blockConversation, getCommunications } from "../../controllers/conversation.controller.js";
