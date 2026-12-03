@@ -5,36 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
-import {
-  LuArrowRight,
-  LuBoxes,
-  LuCalendarDays,
-  LuChartNoAxesColumnIncreasing,
-  LuCheck,
-  LuChevronDown,
-  LuClipboardList,
-  LuCoins,
-  LuCombine,
-  LuFuel,
-  LuGauge,
-  LuHeadset,
-  LuHeart,
-  LuLeaf,
-  LuMapPin,
-  LuRows3,
-  LuRuler,
-  LuSearch,
-  LuSettings,
-  LuSettings2,
-  LuShieldCheck,
-  LuShovel,
-  LuSprout,
-  LuTractor,
-  LuTruck,
-  LuWaves,
-  LuWheat,
-  LuWrench,
-  LuX,
+import {LuArrowRight,LuBoxes,LuCalendarDays,LuChartNoAxesColumnIncreasing,LuCheck,LuChevronDown,LuClipboardList,
+LuCoins,LuCombine,LuFuel,LuGauge,LuHeadset,LuHeart,LuLeaf,LuMapPin,LuRows3,LuRuler,LuSearch,LuSettings,LuSettings2,LuShieldCheck,
+LuShovel,LuSprout,LuTractor,LuTruck,LuWaves,LuWheat,LuWrench,LuX,
 } from "react-icons/lu";
 import Dropdown from "@/components/ui/Dropdown";
 
@@ -343,7 +316,15 @@ export default function EquipmentRentingPage() {
         <section id="explore-equipment" aria-labelledby="explore-heading" className="mx-auto max-w-[1440px] scroll-mt-6 px-6 pb-8 pt-8 sm:px-10 lg:px-12">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
             <div><p className="text-xs font-semibold uppercase tracking-[0.13em] text-[#337b4c] sm:text-sm">Explore Equipments</p><h2 id="explore-heading" className="mt-2 text-3xl font-extrabold leading-tight tracking-[-0.025em] lg:text-[38px]">Equipments for Every Stage of Farming</h2><p className="mt-2 text-base leading-6 text-[#6a756e]">From land preparation to harvesting, find the right equipment for your agricultural needs.</p></div>
-            <div className="w-60 shrink-0 [&>div]:flex-row [&>div]:items-center [&>div]:gap-3 [&_label]:shrink-0 [&_label]:border-0 [&_label]:p-0 [&_label]:text-xs [&_label]:font-normal [&_label]:text-[#6a756e]"><Dropdown label="Sort by" name="equipment-sort" value={sort} onChange={(event) => setSort(event.target.value)} options={sortOptions} className="h-10 rounded-md border-[#dce4df] py-2 pl-3 pr-5 text-xs focus:border-[#438158] focus:ring-[#438158]/15" /></div>
+            <div className="w-60 shrink-0 [&>div]:flex-row [&>div]:items-center [&>div]:gap-3 [&_label]:shrink-0 [&_label]:border-0 [&_label]:p-0 [&_label]:text-xs [&_label]:font-normal [&_label]:text-[#6a756e]">
+              <Dropdown 
+            label="Sort by" 
+            labelclassName ="text-gray-200"
+            name="equipment-sort" 
+            value={sort} 
+            onChange={(event) => setSort(event.target.value)} 
+            options={sortOptions} 
+            className="h-10 rounded-md border-[#dce4df] py-2 pl-3 pr-5 text-xs focus:border-[#438158] focus:ring-[#438158]/15" /></div>
           </div>
 
           <div role="group" aria-label="Equipment categories" className="mb-6 mt-6 flex flex-wrap gap-2.5">
