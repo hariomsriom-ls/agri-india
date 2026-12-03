@@ -23,7 +23,7 @@ const workerRecordSchema = new Schema({
         ref: "project",
         required: true
     },
-    efficiencyleve: {
+    efficiencyleave: {
         type: String,
         required: true
     }

@@ -15,10 +15,11 @@ import { startConversation, leaveGroup, blockConversation, getCommunications } f
 import { getConversationMessages } from "../../controllers/message.controller.js";
 import {uploaduserProfileImage} from "../../services/uploadProfileImage.js"
 import { upload, profileImageUpload } from "../../middlewares/multer.middleware.js";
-import { getLandRecords, verifyLand } from "../../controllers/record.controller/landRecord.controller.js";
+import { getLandRecords, verifyLand} from "../../controllers/record.controller/landRecord.controller.js";
 import {profileUpdateUser} from "../../services/updateProfile.js";
 import {getLandowners} from "../../controllers/record.controller/verifiedLandowner.controller.js";
 import {getverifiedWorkers} from "../../controllers/record.controller/verifiedWorker.controller.js";
+import { getAuthorityDocuments } from "../../controllers/documents.controller.js";
 const router = Router()
 
 router.route("/register-authority").post(registerAuthority)
@@ -51,6 +52,7 @@ router.route("/profile-image").patch(verifyJwt(authority), (req, res, next) => {
 router.route("/update-user-details").patch( verifyJwt(authority), profileUpdateUser)
 router.route("/get-land-records").get(verifyJwt(authority), getLandRecords)
 router.route("/verify-land-records/:landrecordId").patch(verifyJwt(authority), verifyLand)
+router.route("/get-documents").get(verifyJwt(authority), getAuthorityDocuments)
 
 
 router.route("/get-communications/:conversationId/messages").get(verifyJwt(authority), getConversationMessages)
@@ -59,7 +61,7 @@ router.route("/start-conversation").post(verifyJwt(authority), startConversation
 router.route("/leave-group").post(verifyJwt(authority), leaveGroup)
 router.route("/block-conversation").post(verifyJwt(authority), blockConversation)
 
-router.route("/get-verified-Workers").get(verifyJwt(authority), getLandowners)
-router.route("/get-verified-landowners").get(verifyJwt(authority), getverifiedWorkers)
+router.route("/get-verified-Workers").get(verifyJwt(authority), getverifiedWorkers)
+router.route("/get-verified-landowners").get(verifyJwt(authority), getLandowners)
 
 export default router

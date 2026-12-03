@@ -284,7 +284,11 @@ export default function AuthorityActiveRentals() {
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">Plots by Location</h2>
               <SelectBox value={district} onChange={setDistrict} ariaLabel="Map district">
-                <option>All Districts</option><option>Rampur</option><option>Kalyanpur</option><option>Bhawanipur</option><option>Devganj</option>
+                <option>All Districts</option>
+                <option>Rampur</option>
+                <option>Kalyanpur</option>
+                <option>Bhawanipur</option>
+                <option>Devganj</option>
               </SelectBox>
             </div>
             <div className="relative h-40 overflow-hidden rounded-lg bg-[#eef3ef]">

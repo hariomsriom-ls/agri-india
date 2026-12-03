@@ -77,3 +77,5 @@ const verifiedLandowners = await landowner.aggregate([
   
   return res.status(200).json(new ApiResponse(200, { landowners: verifiedLandowners }, "Landowners fetched successfully"));
 });
+
+

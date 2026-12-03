@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import {landowner} from "../../models/users/landowner.js";
 import { landRecord } from "../../models/record/landrecord.js";
+import { authority } from "../../models/users/authority.js";
 import { ApiResponse, ApiError } from "../../utils/ApiResponse.js";
 import { asyncHandler } from "../../utils/asynchandler.js";
 import { uploadOnCloudinary } from "../../utils/cloudinary.js";
@@ -184,6 +185,7 @@ const verifyLand = asyncHandler(async (req, res) => {
         new ApiResponse(200, { LandRecordData: verifiedRecord }, "Land verified successfully")
     );
 });
+
 
 export {
     getLandRecords,
