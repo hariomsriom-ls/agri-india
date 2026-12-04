@@ -7,6 +7,7 @@ export const verifyJwt = (UserType) => asyncHandler(async (req, res, next) => {
     const token = bearerToken || req.cookies?.accessToken;
     if (!token) throw new ApiError(401, "Please sign in to continue");
 
+
     let decodedToken;
     try {
         decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
@@ -17,6 +18,7 @@ export const verifyJwt = (UserType) => asyncHandler(async (req, res, next) => {
         }
         throw error;
     }
+
     if (!decodedToken?._id || typeof decodedToken._id !== "string") {
         throw new ApiError(401, "Invalid access token");
     }
@@ -24,5 +26,6 @@ export const verifyJwt = (UserType) => asyncHandler(async (req, res, next) => {
     const user = await UserType.findById(decodedToken._id).select("-password -refreshToken");
     if (!user) throw new ApiError(401, "Session user not found. Please sign in again");
     req.user = user;
+
     next();
 });

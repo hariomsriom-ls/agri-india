@@ -2,15 +2,11 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import Card from "../../ui/customizable-cards";
-import{useState} from "react";
-import { useRouter } from "next/navigation";
-import { InputField } from "@/components/ui/Input";
 import {FaRegUserCircle, VscOrganization, GrUserWorker } from "@/components/ui/icons"
-import { useworkerRegistration } from "@/contexts/registration/workerProvider";
+import { useWorkerRegistration } from "@/contexts/registration/workerProvider";
 import { useAuthorityRegistration } from "@/contexts/registration/authorityProvider";
 import { useLandownerRegistration } from "@/contexts/registration/landownerProvider";
 import {ReviewField} from "@/components/ui/ReviewField";
-import Registration from "@/app/registration/layout";
 
 const roles = [
     {
@@ -97,7 +93,7 @@ interface ReviewProps {
 }
 
 const ReviewCard = ({selectedRole, setSelectedRole, onClose, reduceStep, onSubmit}:ReviewProps)=>{
-const {WorkerformData} = useworkerRegistration();
+const {WorkerformData} = useWorkerRegistration();
 const {AuthorityformData} = useAuthorityRegistration();
 const {LandownerformData} = useLandownerRegistration();
 

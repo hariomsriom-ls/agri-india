@@ -63,7 +63,7 @@ export const WorkerRegistrationProvider = ({ children } : {children: ReactNode; 
   )
 }
 
-export const useworkerRegistration = () => {
+export const useWorkerRegistration = () => {
 const context = useContext(WorkerRegistrationContext);
   if (!context) {
     throw new Error(

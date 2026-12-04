@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect } from "react";
 import { InputField } from "@/components/ui/Input";
-import { useworkerRegistration } from "@/contexts/registration/workerProvider";
+import { useWorkerRegistration } from "@/contexts/registration/workerProvider";
 import { useAuthorityRegistration } from "@/contexts/registration/authorityProvider";
 import { useLandownerRegistration } from "@/contexts/registration/landownerProvider";
 import { forwardRef, useImperativeHandle, useState } from "react";
@@ -13,12 +13,10 @@ import { useRegistrationStep } from "./useRegistrationStep";
 import Dropdown from "@/components/ui/Dropdown";
 import { useLocationDropdowns } from "@/hooks/useLocationDropdowns";
 
-export interface WorkerPersonalInfoFormRef {
-  saveData: () => boolean;
-}
+export interface WorkerPersonalInfoFormRef {saveData: () => boolean;}
 
 export const WorkerPersonalInfoForm = forwardRef<WorkerPersonalInfoFormRef>((props, ref) => {
-  const { WorkerformData, UpdateWorkerformdata } = useworkerRegistration();
+  const { WorkerformData, UpdateWorkerformdata } = useWorkerRegistration();
 
       const { stepData, setStepData, errors, validate } = useRegistrationStep(workerPersonalInfoSchema, {
         name: WorkerformData.fullName || "",
@@ -43,7 +41,7 @@ export const WorkerPersonalInfoForm = forwardRef<WorkerPersonalInfoFormRef>((pro
             });
             return true;
         },
-    }));
+    }), [validate, UpdateWorkerformdata]);
     return (
         <>
             <h1 className="text-4xl text-white absolute top-5 right-30">
@@ -129,7 +127,7 @@ WorkerPersonalInfoForm.displayName = "WorkerPersonalInfoForm";
 
 export interface WorkerAddressFormRef {saveData: () => boolean;}
 export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=> {
-    const { WorkerformData, UpdateWorkerformdata} = useworkerRegistration();
+    const { WorkerformData, UpdateWorkerformdata} = useWorkerRegistration();
     const { stepData, setStepData, errors, validate } = useRegistrationStep(workerAddressSchema, {
                 houseno: WorkerformData.houseno  || "",
                 street: WorkerformData.street || "",
@@ -238,6 +236,17 @@ export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=>
                    focus:border-green-600 focus:bg-gray-200
                    focus:ring-1 focus:ring-green-200" />
                    
+                   <InputField
+                label="city"
+                labelclassName="text-white"
+                name="aucity"
+                placeholder="Enter city"
+                className="text-white hover:text-black"
+                 error={errors.city}
+                 value={stepData.city}
+                 onChange={(e) => {setStepData({ ...stepData, city: e.target.value }) }}
+                 required />
+                   
              <InputField
                  label="pincode"
                  labelclassName="text-white"
@@ -257,7 +266,7 @@ WorkerAddressForm.displayName = "WorkerAddressForm";
 
 export interface WorkerBankFormRef{ saveData: () => boolean;}
 export const WorkerBankForm = forwardRef<WorkerBankFormRef>((props, ref)=>{
-    const{ WorkerformData, UpdateWorkerformdata}= useworkerRegistration();
+    const{ WorkerformData, UpdateWorkerformdata}= useWorkerRegistration();
     const { stepData, setStepData, errors, validate } = useRegistrationStep(bankSchema, {
                 bankAccount: WorkerformData.bankaccount  || "",
                 IfscCode: WorkerformData.IFSCcode || "",
@@ -370,7 +379,7 @@ function ImageUploadField({ name, label, file, error, onChange }: {
 }
 
 export const WorkerImageForm = forwardRef<WorkerImageFormRef>((props, ref) => {
-    const { WorkerformData, UpdateWorkerformdata } = useworkerRegistration();
+    const { WorkerformData, UpdateWorkerformdata } = useWorkerRegistration();
     const { stepData, setStepData, errors, validate } = useRegistrationStep<{
         image: File | null;
         governmentid: File | null;

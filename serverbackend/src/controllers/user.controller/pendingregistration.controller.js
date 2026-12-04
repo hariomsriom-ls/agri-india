@@ -28,13 +28,14 @@ const generateAccessAndRefreshToken = async(pendingWorkerRegistrationId) => {
 const registerPendingWorker = asyncHandler(async(req, res) => {
 
     const {fullName, mobileNumber, email, userName, password, houseno, street, landmark,city,district, state,country,pincode,workingZone, bankaccount, IFSCcode, DOB, submittedAt,}= req.body
-        // console.log(req.body);
+        //console.log(req.body);
     
     registrationValidations.fieldNotEmpty(req.body);
     registrationValidations.validateEmailId(req.body.email);
     registrationValidations.validateMobileNumber(req.body.mobileNumber);
 
    const imageLocalPath = req.files?.image[0]?.path;
+
    const governmentidLocalPath = req.files?.governmentid[0]?.path || "";
 
    if(!imageLocalPath || !governmentidLocalPath){

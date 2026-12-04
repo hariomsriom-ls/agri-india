@@ -10,12 +10,12 @@ import {AuthorityPersonalInfoForm, AuthorityAddressForm,AuthorityBankForm,Landow
 from "@/components/cards/registrationlogin/form";
 import { ReviewCard, RoleselectionCard,} from "@/components/cards/registrationlogin/registration";
 import {ResponseCard} from "@/components/cards/registrationlogin/response"
-import { useworkerRegistration } from "@/contexts/registration/workerProvider";
+import { useWorkerRegistration } from "@/contexts/registration/workerProvider";
 import { useAuthorityRegistration } from "@/contexts/registration/authorityProvider";
 import { useLandownerRegistration } from "@/contexts/registration/landownerProvider";
 
 export default function Form() {
-  const { WorkerformData, ResetWorkerformdata } = useworkerRegistration();
+  const { WorkerformData, ResetWorkerformdata } = useWorkerRegistration();
   const { AuthorityformData, ResetAuthorityformdata } = useAuthorityRegistration();
   const { LandownerformData, ResetLandownerformdata } = useLandownerRegistration();
 
@@ -50,7 +50,23 @@ export default function Form() {
           : [LandownerPersonalInfoRef, LandownerAddressFormRef];
 
       if (!forms[step - 2]?.current?.saveData()) return;
+      // const currentForm = forms[step - 2];
+
+   // console.log("Current step:", step);
+   // console.log("Current form ref:", currentForm);
+    //console.log("Current ref value:", currentForm?.current);
+
+   // const isValid = currentForm?.current?.saveData();
+
+    //console.log("Validation result:", isValid);
+
+   // if (!isValid) {
+     // console.log("Validation failed. Cannot proceed.");
+     // return;
+   // }
+      
     }
+
 
     if (step === totalSteps) {
       setshowForm(false);
@@ -126,6 +142,7 @@ export default function Form() {
     const RegistrationData = selectedRole === "worker" ? WorkerformData : selectedRole === "authority" ? AuthorityformData : LandownerformData;
     try {
       const response = await api.post(registerApiUrl, RegistrationData);
+      console.log(response);
       setregistrationSuccess(true);
       setRegistrationMessage(response?.data?.message || "User registered successfully");
     } catch (error) {

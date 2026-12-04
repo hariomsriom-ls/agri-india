@@ -22,6 +22,9 @@ export function useRegistrationStep<T extends object>(
   const validate = () => {
     setValidationAttempted(true);
     const result = schema.safeParse(stepData);
+    // console.log("Form data:", stepData);
+  //console.log("Validation result:", result);
+
     return result.success ? result.data : null;
   };
 
