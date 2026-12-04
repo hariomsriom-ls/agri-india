@@ -39,7 +39,7 @@ app.use("/api/v1/user/landowner", landOwnerRouter)
 app.use("/api/v1/user/pending-registration", pendingRegistrationRouter)
 app.use("/api/v1/user/authority", authorityRouter)
 app.use("/api/v1/user/worker", workerRouter)
-app.use("/api/v1/address", addressRouter)
+app.use("/api/v1/user/address", addressRouter)
 app.use("/api/v1/authorization", authRouter)
 
 

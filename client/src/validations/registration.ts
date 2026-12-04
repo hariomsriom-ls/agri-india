@@ -24,9 +24,20 @@ export const personalInfoSchema = z.object({
 export const workerPersonalInfoSchema = personalInfoSchema.extend({
   dob: requiredText("Date of birth")
     .pipe(z.iso.date("Enter a valid date of birth"))
-    .refine((value) => new Date(`${value}T00:00:00`) <= new Date(), {
-      message: "Date of birth cannot be in the future",
-    }),
+    .refine((date)=>{
+      const today = new Date();
+      const eighteenYearsOld = new Date(
+        today.getFullYear()-18,
+        today.getMonth(),
+        today.getDate()
+      );
+      const dobDate = new Date(`${date}T00:00:00`);
+      return dobDate <= eighteenYearsOld;
+    },
+    {
+      message: "you must be at least 18 years old",
+    }
+  ),
 });
 
 export const authorityPersonalInfoSchema = personalInfoSchema.extend({

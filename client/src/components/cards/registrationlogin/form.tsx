@@ -226,6 +226,7 @@ export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=>
                    outline-none transition 
                    focus:border-green-600 focus:bg-gray-200
                    focus:ring-1 focus:ring-green-200"/>
+
                     <Dropdown {...locations.district} 
                     labelclassName="text-white"
                     id="district" 
@@ -236,6 +237,7 @@ export const WorkerAddressForm = forwardRef<WorkerAddressFormRef>((props, ref)=>
                    outline-none transition 
                    focus:border-green-600 focus:bg-gray-200
                    focus:ring-1 focus:ring-green-200" />
+                   
              <InputField
                  label="pincode"
                  labelclassName="text-white"
